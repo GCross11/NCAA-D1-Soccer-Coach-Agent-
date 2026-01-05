@@ -36,13 +36,18 @@ class OllamaLLMService:
         Returns:
             Summarized response with structured facts
         """
-        prompt = f"""You are a research assistant. Based on the search results below, extract {num_facts} key facts related to the query: "{query}"
+        prompt = f"""You are an elite NCAA Division 1 Head Soccer Coach. Your goal is to take the following search results and create a professional practice plan for the specific query: "{query}"
 
 Format your response as follows:
-1. Start with a brief summary (2-3 sentences)
-2. Then list {num_facts} key facts, numbered 1-{num_facts}
-3. Each fact should be concise but informative (1-2 sentences)
-4. Cite sources when relevant
+
+1. **Coach's Overview**: Start with a brief summary (2-3 sentences) of the session's focus, this will be a 2 hour practice. 
+2. **Practice Plan**: Break the information into these 4 professional phases with times for each phase:
+   - **Warm-up** (20 mins): Activities to prepare players physically and mentally, dynamic stretching, light jogging
+   - **Technical Drills** (30 mins): Focus on ball work like first touch, passing, and dribbling, it's about precision and repetition
+   - **Tactical Training** (30 mins): Game strategy, decision-making, positioning, and team coordination
+   - **Scrimmaging/Conditioning** (40 mins): scrimmaging to apply skills in game-like scenarios, conditioning to build endurance and strength
+3. **Coaching Tips**: Provide 2-3 expert coaching tips relevant to the practice focus
+4. **Cite sources**
 
 Search Results:
 {search_results}

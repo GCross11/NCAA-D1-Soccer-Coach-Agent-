@@ -1,11 +1,13 @@
 """LangGraph workflow for research assistance."""
+import os
+from dotenv import load_dotenv
 from typing import TypedDict, List, Dict
 from langgraph.graph import StateGraph, END
 from search_service import GoogleSearchService
 from llm_service import OllamaLLMService
 import re
 
-
+load_dotenv()
 class ResearchState(TypedDict):
     """State object for the research workflow."""
     original_query: str
